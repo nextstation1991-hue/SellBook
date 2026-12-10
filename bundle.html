@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="เลือกหนังสือชุดการเงินจากหน้าที่ 8 พร้อมโปรโมชันประหยัดเมื่อซื้อหลายเล่ม">
+  <meta name="theme-color" content="#351019">
+  <title>โปรโมชันหนังสือชุด | หน้าที่ 8</title>
+  <link rel="icon" type="image/png" href="social-preview.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Prompt", sans-serif;
+      background: #f7f3e9;
+      color: #431923;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-width: 320px;
+      margin: 0;
+    }
+
+    .bundle-header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: .8rem max(1rem, calc((100vw - 960px) / 2));
+      border-bottom: 1px solid rgba(255, 255, 255, .16);
+      background: rgba(53, 16, 25, .96);
+      color: #fff8eb;
+      backdrop-filter: blur(12px);
+    }
+
+    .bundle-brand {
+      color: #fff8eb;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: .01em;
+      text-decoration: none;
+    }
+
+    .bundle-back {
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      padding: .55rem .85rem;
+      border: 1px solid rgba(245, 204, 129, .55);
+      border-radius: 999px;
+      color: #f5cc81;
+      font-size: .82rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color .2s ease, color .2s ease;
+    }
+
+    .bundle-back:hover,
+    .bundle-back:focus-visible {
+      background: #f5cc81;
+      color: #351019;
+    }
+
+    .bundle-main {
+      width: min(100% - 1.5rem, 940px);
+      margin: 1.5rem auto 3rem;
+    }
+
+    .bundle-gallery {
+      overflow: hidden;
+      border: 1px solid rgba(133, 103, 56, .16);
+      border-radius: 1rem;
+      background: #fffdf8;
+      box-shadow: 0 16px 44px rgba(67, 25, 35, .1);
+    }
+
+    .bundle-promo-image {
+      position: relative;
+      line-height: 0;
+    }
+
+    .bundle-promo-image img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .bundle-promo-image + .bundle-promo-image,
+    .bundle-promo-image + .bundle-builder {
+      border-top: 1px solid rgba(133, 103, 56, .12);
+    }
+
+    .bundle-image-button {
+      position: absolute;
+      z-index: 1;
+      display: block;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .bundle-image-button:hover {
+      background: rgba(112, 34, 57, .08);
+    }
+
+    .bundle-image-button:focus-visible {
+      border: 3px solid #fff;
+      border-radius: .6rem;
+      outline: 3px solid #702239;
+      outline-offset: 2px;
+      background: rgba(112, 34, 57, .16);
+    }
+
+    .bundle-image-button[data-bundle-image-cta="hero"] {
+      top: 81.5%;
+      left: 3%;
+      width: 94%;
+      height: 5%;
+    }
+
+    .bundle-image-button[data-bundle-image-cta="faq"] {
+      top: 92.3%;
+      left: 5.8%;
+      width: 88.4%;
+      height: 5.2%;
+    }
+
+    .bundle-image-button[data-bundle-image-tier="1"],
+    .bundle-image-button[data-bundle-image-tier="2"],
+    .bundle-image-button[data-bundle-image-tier="3"],
+    .bundle-image-button[data-bundle-image-tier="4"] {
+      left: 11%;
+      width: 78%;
+      height: 4.2%;
+    }
+
+    .bundle-image-button[data-bundle-image-tier="1"] { top: 26.3%; }
+    .bundle-image-button[data-bundle-image-tier="2"] { top: 45.4%; }
+    .bundle-image-button[data-bundle-image-tier="3"] { top: 64.5%; }
+    .bundle-image-button[data-bundle-image-tier="4"] { top: 87.2%; }
+
+    .bundle-image-book-toggle {
+      top: var(--book-toggle-top);
+      right: 0;
+      display: grid;
+      width: 7.5%;
+      height: 8%;
+      place-items: center;
+      border-radius: 50%;
+    }
+
+    .bundle-image-book-toggle::after {
+      display: grid;
+      width: 34%;
+      aspect-ratio: 1;
+      place-items: center;
+      border: 2px solid rgba(97, 88, 74, .55);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .76);
+      color: #fff;
+      content: "";
+      font: 800 clamp(.6rem, 1.6vw, 1rem) / 1 Arial, sans-serif;
+    }
+
+    .bundle-image-book-toggle[aria-checked="true"]::after {
+      border-color: #541a2a;
+      background: #541a2a;
+      content: "✓";
+    }
+
+    .bundle-image-detail-link {
+      --bundle-detail-face: #541a2a;
+      position: absolute;
+      left: 2%;
+      z-index: 3;
+      display: inline-flex;
+      min-height: 2.8%;
+      align-items: center;
+      padding: .12rem .65rem;
+      border: 3px solid transparent;
+      border-radius: 999px;
+      background:
+        linear-gradient(var(--bundle-detail-face), var(--bundle-detail-face)) padding-box,
+        linear-gradient(110deg, #8b5a15 0%, #ffcf54 20%, #fffef1 35%, #fff 50%, #fffef1 65%, #ffcf54 80%, #8b5a15 100%) border-box;
+      background-size: 100% 100%, 300% 100%;
+      background-position: 0 0, 100% 50%;
+      box-shadow: 0 2px 8px rgba(67, 25, 35, .28);
+      color: #fff8eb;
+      font-size: clamp(.65rem, 1.25vw, .85rem);
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
+      animation: bundle-detail-attention 1.2s ease-in-out infinite, bundle-detail-border-shimmer 1s linear infinite;
+    }
+
+    @keyframes bundle-detail-attention {
+      0%, 100% {
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, .9), 0 0 10px 3px rgba(245, 204, 129, .9), 0 2px 8px rgba(67, 25, 35, .3);
+      }
+
+      50% {
+        box-shadow: 0 0 0 7px rgba(245, 204, 129, .65), 0 0 18px 6px rgba(255, 248, 235, .95), 0 4px 14px rgba(67, 25, 35, .4);
+      }
+    }
+
+    @keyframes bundle-detail-border-shimmer {
+      from {
+        background-position: 0 0, 100% 50%;
+      }
+
+      to {
+        background-position: 0 0, 0% 50%;
+      }
+    }
+
+    .bundle-image-detail-link:hover {
+      --bundle-detail-face: #f5e5c4;
+      transform: translateY(-1px);
+      border-color: #947a4d;
+      color: #541a2a;
+    }
+
+    .bundle-image-detail-link:focus-visible {
+      outline: 3px solid #702239;
+      outline-offset: 3px;
+    }
+
+    .bundle-image-detail-link[data-bundle-image-detail="6"] { top: 33.2%; }
+    .bundle-image-detail-link[data-bundle-image-detail="7"] { top: 46%; }
+    .bundle-image-detail-link[data-bundle-image-detail="8"] { top: 58.8%; }
+    .bundle-image-detail-link[data-bundle-image-detail="9"] { top: 71.5%; }
+    .bundle-image-detail-link[data-bundle-image-detail="7"] { animation-delay: .3s; }
+    .bundle-image-detail-link[data-bundle-image-detail="8"] { animation-delay: .6s; }
+    .bundle-image-detail-link[data-bundle-image-detail="9"] { animation-delay: .9s; }
+
+    .bundle-image-summary {
+      position: absolute;
+      top: 75%;
+      left: 1.2%;
+      z-index: 2;
+      display: flex;
+      width: 97.6%;
+      height: 10%;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.7% 2%;
+      border-radius: 1.3%;
+      background: #641b31;
+      color: #fff8eb;
+      line-height: 1.2;
+    }
+
+    .bundle-image-summary-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+      font-size: clamp(.65rem, 1.6vw, 1rem);
+      font-weight: 700;
+    }
+
+    .bundle-image-summary-price {
+      color: #f2cf83;
+      font-size: clamp(1rem, 2.8vw, 1.8rem);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .bundle-image-summary-shipping {
+      margin-top: -.25rem;
+      color: #f5dfb2;
+      font-size: clamp(.55rem, 1.2vw, .8rem);
+    }
+
+    .bundle-image-summary-submit {
+      width: 100%;
+      min-height: 34%;
+      padding: .3rem .6rem;
+      border: 0;
+      border-radius: .55rem;
+      background: linear-gradient(135deg, #f3cf83, #e8b968);
+      color: #4a1b25;
+      font: inherit;
+      font-size: clamp(.75rem, 1.7vw, 1.1rem);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .bundle-image-summary-submit:hover {
+      filter: brightness(1.05);
+    }
+
+    .bundle-image-summary-submit:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 3px;
+    }
+
+    .bundle-image-summary-submit:disabled {
+      cursor: not-allowed;
+      opacity: .58;
+    }
+
+    .bundle-builder {
+      padding: clamp(1.5rem, 4vw, 2.4rem);
+      border-top: 1px solid rgba(133, 103, 56, .18);
+      background: linear-gradient(180deg, #fffdfa 0%, #fff9f0 100%);
+      scroll-margin-top: 5rem;
+    }
+
+    .bundle-builder-heading {
+      margin: 0 0 1.6rem;
+      text-align: center;
+    }
+
+    .bundle-builder-heading p {
+      margin: 0 0 .4rem;
+      color: #947a4d;
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .bundle-builder-heading h2 {
+      margin: 0;
+      color: #541a2a;
+      font-size: clamp(1.3rem, 4vw, 1.8rem);
+      font-weight: 700;
+    }
+
+    .bundle-builder-heading span {
+      display: block;
+      margin-top: .35rem;
+      color: #777067;
+      font-size: .85rem;
+    }
+
+    .bundle-price-options {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: .75rem;
+    }
+
+    .bundle-price-option {
+      position: relative;
+      display: flex;
+      min-width: 0;
+      min-height: 8.5rem;
+      flex-direction: column;
+      gap: .25rem;
+      padding: 1rem;
+      border: 1px solid #e8dfd3;
+      border-radius: 1rem;
+      background: rgba(255, 255, 255, .9);
+      color: #342d29;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: transform .18s ease, border-color .18s ease, background-color .18s ease, box-shadow .18s ease, color .18s ease;
+    }
+
+    .bundle-price-option:hover:not([aria-pressed="true"]) {
+      transform: translateY(-2px);
+      border-color: #b89a65;
+      box-shadow: 0 8px 20px rgba(67, 25, 35, .08);
+    }
+
+    .bundle-price-option[aria-pressed="true"] {
+      border: 2px solid #8e7646;
+      background: linear-gradient(145deg, #74253d, #541a2a);
+      box-shadow: 0 10px 24px rgba(84, 26, 42, .2), 0 0 0 3px rgba(142, 118, 70, .12);
+      color: #fffaf0;
+    }
+
+    .bundle-price-option:focus-visible {
+      outline: 3px solid #b89a65;
+      outline-offset: 3px;
+    }
+
+    .bundle-price-option-top {
+      display: flex;
+      min-height: 1.6rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: .35rem;
+    }
+
+    .bundle-price-option strong {
+      font-size: .9rem;
+      font-weight: 700;
+    }
+
+    .bundle-price-option .bundle-tier-price {
+      color: #541a2a;
+      font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+      font-weight: 800;
+      letter-spacing: -.025em;
+      line-height: 1.25;
+    }
+
+    .bundle-price-option small {
+      margin-top: auto;
+      color: #82776b;
+      font-size: .75rem;
+    }
+
+    .bundle-price-option[aria-pressed="true"] .bundle-tier-price,
+    .bundle-price-option[aria-pressed="true"] small {
+      color: #fff0c7;
+    }
+
+    .bundle-price-option::after {
+      position: absolute;
+      top: .85rem;
+      right: .85rem;
+      display: grid;
+      width: 1.2rem;
+      height: 1.2rem;
+      place-items: center;
+      border: 1px solid #d8d0c3;
+      border-radius: 50%;
+      color: transparent;
+      content: "";
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    .bundle-price-option[aria-pressed="true"]::after {
+      border-color: #f5d992;
+      background: #f5d992;
+      color: #541a2a;
+      content: "✓";
+    }
+
+    .bundle-best-badge {
+      margin-right: 1.35rem;
+      padding: .18rem .45rem;
+      border: 1px solid #d8c28e;
+      border-radius: 999px;
+      background: #fbf3df;
+      color: #765d2f;
+      font-size: .62rem;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .bundle-price-option[aria-pressed="true"] .bundle-best-badge {
+      border-color: rgba(255, 241, 199, .55);
+      background: rgba(255, 241, 199, .14);
+      color: #fff0c7;
+    }
+
+    .bundle-selection {
+      margin-top: 1.8rem;
+    }
+
+    .bundle-selection-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: .85rem;
+    }
+
+    .bundle-selection-header h3 {
+      margin: 0;
+      color: #3d3030;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .bundle-selection-count {
+      padding: .3rem .65rem;
+      border: 1px solid #e7dcc8;
+      border-radius: 999px;
+      background: #fff;
+      color: #765d2f;
+      font-size: .75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .bundle-book-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .75rem;
+    }
+
+    .bundle-book-choice {
+      display: grid;
+      grid-template-columns: 2.6rem minmax(0, 1fr) auto;
+      align-items: center;
+      gap: .75rem;
+      min-height: 5.3rem;
+      padding: .8rem .9rem;
+      border: 1px solid #e9e1d6;
+      border-radius: .9rem;
+      background: rgba(255, 255, 255, .88);
+      color: #413735;
+      cursor: pointer;
+      transition: transform .18s ease, border-color .18s ease, background-color .18s ease, box-shadow .18s ease;
+    }
+
+    .bundle-book-choice:hover {
+      transform: translateY(-1px);
+      border-color: #c4aa77;
+      box-shadow: 0 6px 16px rgba(67, 25, 35, .06);
+    }
+
+    .bundle-book-choice:has(input:checked) {
+      border-color: #b89a65;
+      background: linear-gradient(135deg, #fffaf0, #fff);
+      box-shadow: inset 0 0 0 1px rgba(184, 154, 101, .2), 0 5px 14px rgba(67, 25, 35, .05);
+    }
+
+    .bundle-book-choice:has(input:focus-visible) {
+      outline: 3px solid rgba(142, 118, 70, .6);
+      outline-offset: 2px;
+    }
+
+    .bundle-book-number {
+      display: grid;
+      width: 2.6rem;
+      height: 2.6rem;
+      place-items: center;
+      border: 1px solid #eadfc8;
+      border-radius: .75rem;
+      background: #fbf4e8;
+      color: #876d3b;
+      font-size: .72rem;
+      font-weight: 700;
+    }
+
+    .bundle-book-copy {
+      display: grid;
+      min-width: 0;
+      gap: .2rem;
+    }
+
+    .bundle-book-copy strong {
+      color: #3d3030;
+      font-size: .9rem;
+      font-weight: 700;
+    }
+
+    .bundle-book-copy small {
+      color: #80766b;
+      font-size: .72rem;
+      line-height: 1.45;
+    }
+
+    .bundle-book-choice input {
+      width: 1.2rem;
+      height: 1.2rem;
+      margin: 0;
+      accent-color: #702239;
+      cursor: pointer;
+    }
+
+    .bundle-book-choice input:disabled {
+      cursor: not-allowed;
+    }
+
+    .bundle-total {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      margin-top: 1.2rem;
+      padding: 1.1rem 1.25rem;
+      border: 1px solid rgba(255, 231, 183, .16);
+      border-radius: 1rem;
+      background: linear-gradient(135deg, #6e2038, #4f1728);
+      color: #fff8eb;
+      box-shadow: 0 12px 26px rgba(84, 26, 42, .14);
+    }
+
+    .bundle-total-copy {
+      display: grid;
+      gap: .2rem;
+    }
+
+    .bundle-total-copy > span:first-child {
+      font-size: .9rem;
+      font-weight: 700;
+    }
+
+    .bundle-total-copy small {
+      color: #f4dfb7;
+      font-size: .75rem;
+    }
+
+    .bundle-savings {
+      color: #f5d992;
+      font-size: .75rem;
+      font-weight: 700;
+    }
+
+    .bundle-total-amount {
+      display: grid;
+      justify-items: end;
+      gap: .1rem;
+    }
+
+    .bundle-total-amount s {
+      color: rgba(255, 248, 235, .68);
+      font-size: .75rem;
+    }
+
+    .bundle-total strong {
+      color: #f5d992;
+      font-size: clamp(1.35rem, 3vw, 1.8rem);
+      font-weight: 800;
+      text-align: right;
+      letter-spacing: -.02em;
+    }
+
+    .bundle-submit {
+      width: 100%;
+      min-height: 3.5rem;
+      margin-top: .75rem;
+      padding: .9rem 1rem;
+      border: 0;
+      border-radius: .85rem;
+      background: linear-gradient(135deg, #f3cf83, #e8b968);
+      color: #4a1b25;
+      font: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 5px 13px rgba(142, 103, 37, .16);
+      transition: transform .18s ease, filter .18s ease, opacity .18s ease, box-shadow .18s ease;
+    }
+
+    .bundle-submit:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.04);
+      box-shadow: 0 8px 18px rgba(142, 103, 37, .2);
+    }
+
+    .bundle-submit:focus-visible {
+      outline: 3px solid #702239;
+      outline-offset: 3px;
+    }
+
+    .bundle-submit:disabled {
+      cursor: not-allowed;
+      opacity: .55;
+    }
+
+    .bundle-footer {
+      padding: 1.25rem 1rem 2rem;
+      color: #7a695d;
+      font-size: .8rem;
+      text-align: center;
+    }
+
+    .bundle-footer a {
+      color: #7d263b;
+      font-weight: 700;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    @media (max-width: 760px) {
+      .bundle-price-options {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .bundle-book-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .bundle-header {
+        padding: .7rem 1rem;
+      }
+
+      .bundle-main {
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      .bundle-gallery {
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      .bundle-builder {
+        padding: 1.35rem 1rem;
+      }
+
+      .bundle-builder-heading {
+        margin-bottom: 1.2rem;
+      }
+
+      .bundle-builder-heading span {
+        max-width: 26rem;
+        margin-right: auto;
+        margin-left: auto;
+        line-height: 1.55;
+      }
+
+      .bundle-price-options {
+        gap: .55rem;
+      }
+
+      .bundle-price-option {
+        min-height: 7.7rem;
+        padding: .8rem;
+      }
+
+      .bundle-price-option::after {
+        top: .7rem;
+        right: .7rem;
+      }
+
+      .bundle-price-option strong {
+        font-size: .82rem;
+      }
+
+      .bundle-price-option .bundle-tier-price {
+        font-size: 1.35rem;
+      }
+
+      .bundle-price-option small {
+        font-size: .68rem;
+      }
+
+      .bundle-selection {
+        margin-top: 1.4rem;
+      }
+
+      .bundle-book-choice {
+        min-height: 4.8rem;
+        padding: .7rem;
+      }
+
+      .bundle-book-copy small {
+        font-size: .7rem;
+      }
+
+      .bundle-total {
+        gap: .6rem;
+        padding: .9rem;
+      }
+
+      .bundle-total strong {
+        font-size: 1.3rem;
+      }
+
+      .bundle-submit {
+        min-height: 3.25rem;
+        font-size: .9rem;
+      }
+
+      .bundle-footer {
+        padding-bottom: 1.5rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+
+      .bundle-image-detail-link {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="bundle-header">
+    <a class="bundle-brand" href="index.html">หน้าที่ 8</a>
+    <a class="bundle-back" href="index.html" aria-label="กลับไปหน้าร้าน">
+      <span aria-hidden="true">←</span> กลับหน้าร้าน
+    </a>
+  </header>
+
+  <main class="bundle-main">
+    <section class="bundle-gallery" aria-label="รายละเอียดโปรโมชันหนังสือชุด">
+      <div class="bundle-promo-image">
+        <img src="book-covers/9a.jpg" alt="โปรโมชันหนังสือชุด หน้าที่ 8 ภาพที่ 1" fetchpriority="high" decoding="async">
+        <button type="button" class="bundle-image-button" data-bundle-image-cta="hero" aria-label="เลือกหนังสือและโปรโมชัน"></button>
+      </div>
+      <div class="bundle-promo-image">
+        <img src="book-covers/9b.jpg" alt="รายละเอียดราคาโปรโมชันตามจำนวนเล่ม ภาพที่ 2" loading="lazy" decoding="async">
+        <button type="button" class="bundle-image-button" data-bundle-image-tier="1" aria-label="เลือกโปรโมชัน 1 เล่ม ราคา 399 บาท"></button>
+        <button type="button" class="bundle-image-button" data-bundle-image-tier="2" aria-label="เลือกโปรโมชัน 2 เล่ม ราคา 649 บาท"></button>
+        <button type="button" class="bundle-image-button" data-bundle-image-tier="3" aria-label="เลือกโปรโมชัน 3 เล่ม ราคา 899 บาท"></button>
+        <button type="button" class="bundle-image-button" data-bundle-image-tier="4" aria-label="เลือกโปรโมชัน 4 เล่ม ราคา 1,149 บาท"></button>
+      </div>
+      <div class="bundle-promo-image">
+        <img src="book-covers/9c.jpg" alt="เลือกหนังสือในชุดโปรโมชัน ภาพที่ 3" loading="lazy" decoding="async">
+        <button type="button" class="bundle-image-button bundle-image-book-toggle" data-bundle-image-book="6" style="--book-toggle-top: 24.2%" role="checkbox" aria-checked="true" aria-label="เลือกแผนที่การเงิน"></button>
+        <button type="button" class="bundle-image-button bundle-image-book-toggle" data-bundle-image-book="7" style="--book-toggle-top: 37%" role="checkbox" aria-checked="true" aria-label="เลือกที่พักของเงิน"></button>
+        <button type="button" class="bundle-image-button bundle-image-book-toggle" data-bundle-image-book="8" style="--book-toggle-top: 49.7%" role="checkbox" aria-checked="true" aria-label="เลือกหุ้นส่วนกิจการ"></button>
+        <button type="button" class="bundle-image-button bundle-image-book-toggle" data-bundle-image-book="9" style="--book-toggle-top: 62.4%" role="checkbox" aria-checked="true" aria-label="เลือกตะกร้าของเงิน"></button>
+        <a class="bundle-image-detail-link" data-bundle-image-detail="6" href="book-6.html" aria-label="ดูรายละเอียดหนังสือแผนที่การเงิน">ดูรายละเอียดหนังสือ ›</a>
+        <a class="bundle-image-detail-link" data-bundle-image-detail="7" href="book-7.html" aria-label="ดูรายละเอียดหนังสือที่พักของเงิน">ดูรายละเอียดหนังสือ ›</a>
+        <a class="bundle-image-detail-link" data-bundle-image-detail="8" href="book-8.html" aria-label="ดูรายละเอียดหนังสือหุ้นส่วนกิจการ">ดูรายละเอียดหนังสือ ›</a>
+        <a class="bundle-image-detail-link" data-bundle-image-detail="9" href="book-9.html" aria-label="ดูรายละเอียดหนังสือตะกร้าของเงิน">ดูรายละเอียดหนังสือ ›</a>
+        <div class="bundle-image-summary" aria-live="polite">
+          <div class="bundle-image-summary-top">
+            <span id="bundle-image-summary-count">เลือกแล้ว 4 เล่ม</span>
+            <strong class="bundle-image-summary-price" id="bundle-image-summary-price">1,149.-</strong>
+          </div>
+          <span class="bundle-image-summary-shipping">ส่งฟรีทั่วประเทศ</span>
+          <button type="button" class="bundle-image-summary-submit" id="bundle-image-summary-submit">สั่งซื้อหนังสือ</button>
+        </div>
+      </div>
+      <div class="bundle-promo-image">
+        <img src="book-covers/9d.jpg" alt="ข้อมูลและคำถามที่พบบ่อยเกี่ยวกับหนังสือ ภาพที่ 4" loading="lazy" decoding="async">
+        <button type="button" class="bundle-image-button" data-bundle-image-cta="faq" aria-label="เลือกหนังสือและสั่งซื้อ"></button>
+      </div>
+      <section class="bundle-builder" aria-labelledby="bundle-builder-title">
+        <header class="bundle-builder-heading">
+          <p>More books, more savings</p>
+          <h2 id="bundle-builder-title">ยิ่งซื้อหลายเล่ม ยิ่งประหยัด</h2>
+          <span>เลือกหนังสือที่สนใจได้ตามต้องการ พร้อมส่งฟรีทั่วประเทศ</span>
+        </header>
+
+        <div class="bundle-price-options" role="group" aria-label="เลือกราคาโปรโมชัน">
+          <button type="button" class="bundle-price-option" data-bundle-tier="1" aria-pressed="false">
+            <span class="bundle-price-option-top"><strong>1 เล่ม</strong></span>
+            <span class="bundle-tier-price">399 ฿</span>
+            <small>เลือกเล่มที่สนใจ</small>
+          </button>
+          <button type="button" class="bundle-price-option" data-bundle-tier="2" aria-pressed="false">
+            <span class="bundle-price-option-top"><strong>2 เล่ม</strong></span>
+            <span class="bundle-tier-price">649 ฿</span>
+            <small>ประหยัด 149 บาท</small>
+          </button>
+          <button type="button" class="bundle-price-option" data-bundle-tier="3" aria-pressed="false">
+            <span class="bundle-price-option-top"><strong>3 เล่ม</strong></span>
+            <span class="bundle-tier-price">899 ฿</span>
+            <small>ประหยัด 298 บาท</small>
+          </button>
+          <button type="button" class="bundle-price-option is-best" data-bundle-tier="4" aria-pressed="true">
+            <span class="bundle-price-option-top">
+              <strong>4 เล่ม</strong>
+              <span class="bundle-best-badge">คุ้มที่สุด</span>
+            </span>
+            <span class="bundle-tier-price">1,149 ฿</span>
+            <small>ประหยัด 447 บาท</small>
+          </button>
+        </div>
+
+        <div class="bundle-selection">
+          <div class="bundle-selection-header">
+            <h3 id="bundle-selection-heading">เลือกหนังสือของคุณ</h3>
+            <span class="bundle-selection-count" id="bundle-selection-count">4/4 เล่ม</span>
+          </div>
+          <div class="bundle-book-list" aria-labelledby="bundle-selection-heading">
+            <label class="bundle-book-choice">
+              <span class="bundle-book-number">01</span>
+              <span class="bundle-book-copy">
+                <strong>แผนที่การเงิน</strong>
+                <small>เริ่มต้นวางเส้นทางและทำความเข้าใจเรื่องเงิน</small>
+              </span>
+              <input type="checkbox" name="bundle-book" value="6" checked>
+            </label>
+            <label class="bundle-book-choice">
+              <span class="bundle-book-number">02</span>
+              <span class="bundle-book-copy">
+                <strong>ที่พักของเงิน</strong>
+                <small>รู้จักจัดวางเงินเก็บให้เหมาะกับเป้าหมาย</small>
+              </span>
+              <input type="checkbox" name="bundle-book" value="7" checked>
+            </label>
+            <label class="bundle-book-choice">
+              <span class="bundle-book-number">03</span>
+              <span class="bundle-book-copy">
+                <strong>หุ้นส่วนกิจการ</strong>
+                <small>ทำความเข้าใจหุ้นและกิจการก่อนลงทุน</small>
+              </span>
+              <input type="checkbox" name="bundle-book" value="8" checked>
+            </label>
+            <label class="bundle-book-choice">
+              <span class="bundle-book-number">04</span>
+              <span class="bundle-book-copy">
+                <strong>ตะกร้าของเงิน</strong>
+                <small>รู้จักกองทุนรวมและ ETF อย่างเป็นระบบ</small>
+              </span>
+              <input type="checkbox" name="bundle-book" value="9" checked>
+            </label>
+          </div>
+        </div>
+
+        <div class="bundle-total" aria-live="polite">
+          <div class="bundle-total-copy">
+            <span>ยอดชำระทั้งหมด</span>
+            <small>จัดส่งฟรีทั่วประเทศ</small>
+            <span class="bundle-savings" id="bundle-savings">ประหยัด 447 บาท</span>
+          </div>
+          <div class="bundle-total-amount">
+            <s id="bundle-regular-price">1,596 บาท</s>
+            <strong id="bundle-total-price">1,149 บาท</strong>
+          </div>
+        </div>
+        <button type="button" class="bundle-submit" id="bundle-submit">
+          ไปสั่งซื้อชุดนี้
+        </button>
+      </section>
+    </section>
+  </main>
+
+  <footer class="bundle-footer">
+    โปรโมชันหนังสือจาก <a href="index.html">ร้านหน้าที่ 8</a>
+  </footer>
+
+  <script>
+    const bundleBooks = [
+      { id: 6, name: 'แผนที่การเงิน' },
+      { id: 7, name: 'ที่พักของเงิน' },
+      { id: 8, name: 'หุ้นส่วนกิจการ' },
+      { id: 9, name: 'ตะกร้าของเงิน' }
+    ];
+    const bundlePrices = { 1: 399, 2: 649, 3: 899, 4: 1149 };
+    const bundleChoices = Array.from(document.querySelectorAll('input[name="bundle-book"]'));
+    const bundlePriceOptions = Array.from(document.querySelectorAll('[data-bundle-tier]'));
+    const bundleImageBookButtons = Array.from(document.querySelectorAll('[data-bundle-image-book]'));
+    const bundleTotalPrice = document.getElementById('bundle-total-price');
+    const bundleSelectionCount = document.getElementById('bundle-selection-count');
+    const bundleRegularPrice = document.getElementById('bundle-regular-price');
+    const bundleSavings = document.getElementById('bundle-savings');
+    const bundleSubmit = document.getElementById('bundle-submit');
+    const bundleImageSummaryCount = document.getElementById('bundle-image-summary-count');
+    const bundleImageSummaryPrice = document.getElementById('bundle-image-summary-price');
+    const bundleImageSummaryShipping = document.querySelector('.bundle-image-summary-shipping');
+    const bundleImageSummarySubmit = document.getElementById('bundle-image-summary-submit');
+
+    function scrollToBundleBuilder() {
+      document.querySelector('.bundle-builder')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function updateBundleSelection() {
+      const selectedCount = bundleChoices.filter((choice) => choice.checked).length;
+      const selectedBooks = Math.min(selectedCount, 4);
+      const price = bundlePrices[selectedBooks] || 0;
+      const regularPrice = selectedCount * 399;
+      const savings = Math.max(regularPrice - price, 0);
+
+      bundleSelectionCount.textContent = `${selectedCount}/4 เล่ม`;
+      bundleTotalPrice.textContent = `${price.toLocaleString('th-TH')} บาท`;
+      bundleRegularPrice.textContent = `${regularPrice.toLocaleString('th-TH')} บาท`;
+      bundleRegularPrice.hidden = selectedCount <= 1;
+      bundleSavings.textContent = savings ? `ประหยัด ${savings.toLocaleString('th-TH')} บาท` : '';
+      bundleSavings.hidden = savings === 0;
+      bundleImageSummaryCount.textContent = `เลือกแล้ว ${selectedCount} เล่ม`;
+      bundleImageSummaryPrice.textContent = `${price.toLocaleString('th-TH')}.-`;
+      bundleImageSummaryShipping.textContent = savings
+        ? `ส่งฟรีทั่วประเทศ · ประหยัด ${savings.toLocaleString('th-TH')} บาท`
+        : 'ส่งฟรีทั่วประเทศ';
+      bundleSubmit.disabled = selectedCount === 0;
+      bundleImageSummarySubmit.disabled = selectedCount === 0;
+      bundleImageSummarySubmit.textContent = selectedCount ? 'สั่งซื้อหนังสือ' : 'เลือกหนังสือก่อนสั่งซื้อ';
+
+      bundlePriceOptions.forEach((option) => {
+        option.setAttribute('aria-pressed', String(Number(option.dataset.bundleTier) === selectedCount));
+      });
+
+      bundleChoices.forEach((choice) => {
+        choice.disabled = selectedCount >= 4 && !choice.checked;
+      });
+
+      bundleImageBookButtons.forEach((button) => {
+        const choice = bundleChoices.find((item) => item.value === button.dataset.bundleImageBook);
+        button.setAttribute('aria-checked', String(Boolean(choice?.checked)));
+        button.disabled = Boolean(choice?.disabled);
+      });
+
+      bundleSubmit.textContent = selectedCount
+        ? `ไปสั่งซื้อ ${selectedCount} เล่ม · ${price.toLocaleString('th-TH')} บาท`
+        : 'เลือกหนังสืออย่างน้อย 1 เล่ม';
+    }
+
+    bundleChoices.forEach((choice) => choice.addEventListener('change', updateBundleSelection));
+
+    document.querySelector('[data-bundle-image-cta="hero"]')
+      .addEventListener('click', scrollToBundleBuilder);
+
+    document.querySelector('[data-bundle-image-cta="faq"]')
+      .addEventListener('click', scrollToBundleBuilder);
+
+    document.querySelectorAll('[data-bundle-image-tier]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const tier = document.querySelector(`[data-bundle-tier="${button.dataset.bundleImageTier}"]`);
+        tier?.click();
+        scrollToBundleBuilder();
+      });
+    });
+
+    bundleImageBookButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const choice = bundleChoices.find((item) => item.value === button.dataset.bundleImageBook);
+        if (!choice || choice.disabled) return;
+        choice.checked = !choice.checked;
+        choice.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+    });
+
+    bundleImageSummarySubmit.addEventListener('click', () => bundleSubmit.click());
+
+    bundlePriceOptions.forEach((option) => {
+      option.addEventListener('click', () => {
+        const targetCount = Number(option.dataset.bundleTier);
+        const selected = bundleChoices.filter((choice) => choice.checked);
+        const nextSelection = selected.slice(0, targetCount);
+
+        for (const choice of bundleChoices) {
+          if (nextSelection.length >= targetCount) break;
+          if (!choice.checked) nextSelection.push(choice);
+        }
+
+        bundleChoices.forEach((choice) => {
+          choice.checked = nextSelection.includes(choice);
+        });
+        updateBundleSelection();
+      });
+    });
+
+    bundleSubmit.addEventListener('click', () => {
+      const selectedBooks = bundleChoices
+        .filter((choice) => choice.checked)
+        .map((choice) => bundleBooks.find((book) => String(book.id) === choice.value));
+      const promoPrice = bundlePrices[selectedBooks.length];
+      if (!promoPrice || selectedBooks.some((book) => !book)) return;
+
+      const itemPrice = selectedBooks.length === 1
+        ? promoPrice
+        : (promoPrice - 399) / (selectedBooks.length - 1);
+      const cart = selectedBooks.map((book, index) => ({
+        productId: book.id,
+        name: book.name,
+        sku: '',
+        price: index === 0 ? 399 : itemPrice,
+        qty: 1,
+        cover: '',
+        promoBundle: true
+      }));
+
+      try {
+        localStorage.setItem('shop_cart', JSON.stringify(cart));
+        window.location.href = 'index.html';
+      } catch (error) {
+        console.error('Unable to save bundle cart:', error);
+        alert('บันทึกชุดหนังสือไม่สำเร็จ กรุณาเปิดใช้งานพื้นที่จัดเก็บของเบราว์เซอร์แล้วลองอีกครั้ง');
+      }
+    });
+
+    updateBundleSelection();
+  </script>
+</body>
+</html>
